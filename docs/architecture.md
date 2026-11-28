@@ -29,6 +29,10 @@ The model decides the search query, but the backend performs the Tavily call, no
 
 Tavily remains the live-web retrieval layer. The private library path stores uploaded text, splits it into overlapping chunks, computes local 256-dimension hash embeddings, and ranks chunks with a hybrid semantic + keyword score. The assistant gets a `search_library` tool in addition to `search_internet`; both contribute to the same stored source trail.
 
+Hash embeddings are lexical, not neural, so retrieval is gated on an exact term match in the chunk or title. The cosine score reranks those candidates; it does not retrieve on its own. Results below 45% of the top score are dropped, which keeps the citation list tight instead of padding it with weak chunks.
+
+The retrieval path has a fixture evaluation: eight documents, twelve answerable queries, three unanswerable queries, and gates for Recall@3, MRR, and false positives. `scripts/evaluate-citations.js` runs it against an in-memory MongoDB and writes `docs/citation-evaluation.md`. The latest run reached 100% Recall@1, 1.000 MRR, 92.3% document-level citation precision, and 0% false positives on unanswerable queries.
+
 ### Ingestion is asynchronous
 
 Uploading a document returns `202` with a document and job id. An in-process worker marks the job `processing`, builds chunks, and marks it `ready` or `failed`. Jobs interrupted by a restart are resumed on boot. The durable-queue migration is the next scale step.
@@ -59,6 +63,8 @@ Message creation checks the daily quota before creating a chat or calling a mode
 ## Limits
 
 - Library embeddings are local hash-256 vectors, not transformer embeddings.
+- Retrieval requires a shared term; synonym-only paraphrases return nothing.
+- The citation evaluation is a hand-written fixture, not a production benchmark.
 - The ingestion worker is in-process, not a durable queue.
 - Document ingestion accepts text and Markdown JSON, not PDF/binary uploads yet.
 - No citation-quality evaluation set yet.

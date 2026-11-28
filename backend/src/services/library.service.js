@@ -4,9 +4,15 @@ import { libraryChunkModel, libraryDocumentModel } from "../models/library.model
 const DIMENSIONS = 256
 
 const STOP_WORDS = new Set([
-    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have",
-    "he", "her", "his", "i", "in", "is", "it", "its", "of", "on", "or", "that",
-    "the", "their", "this", "to", "was", "were", "will", "with", "you", "your"
+    "a", "about", "after", "all", "also", "an", "and", "any", "are", "as", "at",
+    "be", "before", "between", "by", "can", "could", "did", "do", "does", "during",
+    "for", "from", "has", "have", "he", "her", "here", "his", "how", "i", "if",
+    "in", "into", "is", "it", "its", "just", "long", "many", "may", "me", "might",
+    "more", "most", "much", "must", "my", "no", "not", "of", "on", "only", "or",
+    "our", "over", "per", "should", "so", "some", "such", "than", "that", "the",
+    "their", "then", "there", "this", "to", "under", "us", "very", "was", "we",
+    "were", "what", "when", "where", "which", "who", "why", "will", "with",
+    "within", "would", "yes", "you", "your"
 ])
 
 export const tokenize = (text) =>
@@ -100,6 +106,10 @@ const keywordScore = (queryTerms, terms) => {
     return hits / queryTerms.length
 }
 
+// Hash-256 vectors are lexical, not neural. They rerank chunks that already
+// share a term with the query; they are not trusted to retrieve alone.
+
+
 export const searchLibrary = async (userId, query, limit = 5) => {
     const queryTerms = tokenize(query)
     if (!queryTerms.length) return []
@@ -123,17 +133,26 @@ export const searchLibrary = async (userId, query, limit = 5) => {
             const keyword = keywordScore(queryTerms, chunk.terms)
             const title = byId.get(chunk.document.toString())?.title || ""
             const titleBoost = keywordScore(queryTerms, tokenize(title)) * 0.15
+            const hasLexicalMatch = keyword > 0 || titleBoost > 0
+
+            if (!hasLexicalMatch) return null
+
             return {
                 chunk,
                 document: byId.get(chunk.document.toString()),
                 score: Number((semantic * 0.65 + keyword * 0.35 + titleBoost).toFixed(4))
             }
         })
-        .filter((entry) => entry.score > 0)
+        .filter((entry) => entry && entry.score > 0)
         .sort((left, right) => right.score - left.score)
-        .slice(0, limit)
 
-    return ranked.map((entry) => ({
+    // Cite a tight cluster around the best result instead of padding the list
+    // with weak chunks. The top hit is always kept when one exists.
+    const topScore = ranked[0]?.score ?? 0
+    const cutoff = topScore * 0.55
+    const selected = ranked.filter((entry) => entry.score >= cutoff).slice(0, limit)
+
+    return selected.map((entry) => ({
         documentId: entry.document?._id?.toString() || "",
         documentTitle: entry.document?.title || "Untitled document",
         shareId: entry.document?.shareId || "",

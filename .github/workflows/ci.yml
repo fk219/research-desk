@@ -30,8 +30,39 @@ jobs:
           FRONTEND_URL: http://localhost:5173
           BACKEND_URL: http://localhost:3000
           MONGOMS_STARTUP_TIMEOUT: "120000"
+      - name: Citation evaluation gates
+        run: npm run eval:citations:check
+        env:
+          NODE_ENV: test
+          MONGOMS_STARTUP_TIMEOUT: "120000"
       - name: Syntax check
-        run: find src -name "*.js" -print0 | xargs -0 -n1 node --check
+        run: find src scripts evaluation -name "*.js" -print0 | xargs -0 -n1 node --check
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - run: npm ci
+        working-directory: backend
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run test:e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+          retention-days: 7
 
   docker:
     runs-on: ubuntu-latest

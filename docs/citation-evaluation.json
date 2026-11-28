@@ -1,0 +1,205 @@
+{
+  "generatedAt": "2026-11-28T14:18:29.187Z",
+  "documents": 8,
+  "cases": 15,
+  "answerable": 12,
+  "unanswerable": 3,
+  "recallAt1": 1,
+  "recallAt3": 1,
+  "recallAt5": 1,
+  "mrr": 1,
+  "termHitAt1": 1,
+  "citationPrecision": 0.9230769230769231,
+  "falsePositiveRate": 0,
+  "rows": [
+    {
+      "query": "How long do customers have to request a refund?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Atlas plan refund policy"
+      ],
+      "rank": 1,
+      "topDocument": "Atlas plan refund policy",
+      "topScore": 0.6414,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "Where do refunds go?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Atlas plan refund policy"
+      ],
+      "rank": 1,
+      "topDocument": "Atlas plan refund policy",
+      "topScore": 0.3761,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "What is the acknowledgement target for a Sev-1 incident?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Incident response runbook"
+      ],
+      "rank": 1,
+      "topDocument": "Incident response runbook",
+      "topScore": 0.6843,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "When is the postmortem due after an incident?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Incident response runbook"
+      ],
+      "rank": 1,
+      "topDocument": "Incident response runbook",
+      "topScore": 0.609,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "How many API requests per minute are allowed?",
+      "answerable": true,
+      "expectedDocuments": [
+        "API rate limits"
+      ],
+      "rank": 1,
+      "topDocument": "API rate limits",
+      "topScore": 0.6867,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "What should a client do after a 429 response?",
+      "answerable": true,
+      "expectedDocuments": [
+        "API rate limits"
+      ],
+      "rank": 1,
+      "topDocument": "API rate limits",
+      "topScore": 0.3921,
+      "returned": 2,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "How long are database backups kept?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Data retention schedule"
+      ],
+      "rank": 1,
+      "topDocument": "Data retention schedule",
+      "topScore": 0.4184,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "When is personal data removed after account deletion?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Data retention schedule"
+      ],
+      "rank": 1,
+      "topDocument": "Data retention schedule",
+      "topScore": 0.512,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "When does the on-call rotation hand off?",
+      "answerable": true,
+      "expectedDocuments": [
+        "On-call rotation"
+      ],
+      "rank": 1,
+      "topDocument": "On-call rotation",
+      "topScore": 0.4747,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "How do I report a security vulnerability?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Security disclosure policy"
+      ],
+      "rank": 1,
+      "topDocument": "Security disclosure policy",
+      "topScore": 0.7181,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "Are plan upgrades prorated?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Billing proration rules"
+      ],
+      "rank": 1,
+      "topDocument": "Billing proration rules",
+      "topScore": 0.5578,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "What are the support hours?",
+      "answerable": true,
+      "expectedDocuments": [
+        "Support hours and channels"
+      ],
+      "rank": 1,
+      "topDocument": "Support hours and channels",
+      "topScore": 0.8908,
+      "returned": 1,
+      "termHitAt1": true,
+      "falsePositive": false
+    },
+    {
+      "query": "What is the CEO's home address?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "rank": null,
+      "topDocument": null,
+      "topScore": null,
+      "returned": 0,
+      "termHitAt1": false,
+      "falsePositive": false
+    },
+    {
+      "query": "How do I reset my GitHub password?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "rank": null,
+      "topDocument": null,
+      "topScore": null,
+      "returned": 0,
+      "termHitAt1": false,
+      "falsePositive": false
+    },
+    {
+      "query": "What is the company's stock ticker?",
+      "answerable": false,
+      "expectedDocuments": [],
+      "rank": null,
+      "topDocument": null,
+      "topScore": null,
+      "returned": 0,
+      "termHitAt1": false,
+      "falsePositive": false
+    }
+  ]
+}

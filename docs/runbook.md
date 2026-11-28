@@ -22,9 +22,17 @@ npm --prefix frontend run dev
 
 ```bash
 npm --prefix backend test
+npm --prefix backend run eval:citations:check
 npm --prefix frontend run lint
 npm --prefix frontend run build
+npm --prefix frontend run test:e2e
 ```
+
+`eval:citations:check` builds the fixture library in an in-memory MongoDB and fails if Recall@3 drops below 75%, MRR below 0.600, or the unanswerable false-positive rate exceeds 34%. It writes `docs/citation-evaluation.md` and `.json`.
+
+Playwright uses `backend/scripts/e2e-server.js`, which starts an in-memory MongoDB and the API on 3100. The Vite dev server runs on 5173 in `e2e` mode: that mode forces same-origin API calls and proxies `/api` to 3100, so the cookie and the database are consistent. No provider key is needed.
+
+To point a manual dev server at a local API instead of the deployed Render API, set `VITE_API_PROXY=http://localhost:3000` before `npm --prefix frontend run dev`.
 
 ## Health
 
@@ -63,6 +71,8 @@ Jobs are in-process. On restart, queued/processing jobs are resumed by the serve
 ## Known limits
 
 - Library embeddings are local hash-256 vectors, not transformer embeddings.
+- Retrieval is lexical-gated: a chunk must share a term with the query before its vector can rank it. Paraphrases with no shared term return no result.
+- Results below 45% of the top score are dropped, so the list is short by design.
 - The worker is in-process; there is no durable external queue.
 - Text/Markdown only; no PDF or binary parsing yet.
 - No citation evaluation benchmark yet.

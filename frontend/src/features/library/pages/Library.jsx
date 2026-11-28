@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, BookOpen, RefreshCw, Search, Trash2 } from "lucide-react";
 import Brand from "../../../components/Brand";
 
+const API_ORIGIN = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "")
+
 const request = async (url, options = {}) => {
-  const response = await fetch(url, {
+  const response = await fetch(`${API_ORIGIN}${url}`, {
     credentials: "include",
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,

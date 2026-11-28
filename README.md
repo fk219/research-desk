@@ -40,13 +40,28 @@ The result is a reading note, not a disposable reply.
 - **Demo desk.** One click opens a shared account with three clearly labelled static example threads. No email verification is needed.
 - **Private document library.** Upload text or Markdown, index it in the background, search it with hybrid local embeddings + keyword ranking, and let the assistant cite it alongside live web sources. Re-ingest and delete are supported; uploads are scoped to the owner.
 - **Abuse limits.** 25 answered questions per user per UTC day, plus per-IP limits on auth, account changes, demo entry, and message sends.
-- **Library limits.** Documents are text/Markdown JSON up to 200,000 characters. Embeddings are local hash-256 vectors, and ingestion runs in-process rather than a durable external queue.
+- **Library limits.** Documents are text/Markdown JSON up to 200,000 characters. Embeddings are local hash-256 vectors, so a chunk must share a term with the query before the vector can rerank it. Ingestion runs in-process rather than in a durable external queue.
 
 ## Screens
 
 | Research note | Sourced answer | Source cards |
 |---|---|---|
 | ![ResearchDesk research note](docs/preview.png) | ![ResearchDesk sourced answer](docs/answer.png) | ![ResearchDesk source cards](docs/sources.png) |
+
+## Citation evaluation
+
+`npm run eval:citations` builds a fixture library of eight documents, runs twelve answerable queries and three unanswerable ones through the real retrieval path, and writes [`docs/citation-evaluation.md`](docs/citation-evaluation.md).
+
+| Metric | Result |
+|---|---:|
+| Recall@1 | 100% |
+| Recall@3 | 100% |
+| Mean reciprocal rank | 1.000 |
+| Expected term in top result | 100% |
+| Citation precision (document level) | 92.3% |
+| Unanswerable false-positive rate | 0% |
+
+The lexical gate is deliberate. Hash-256 vectors are not transformer embeddings, and letting them retrieve alone produced confident citations for unrelated questions. A chunk now has to share a term with the query; the cosine score reranks those candidates, and results more than 45% below the top score are dropped. The fixture is a smoke test, not a benchmark, and the deployed library can contain different documents.
 
 ## Tech stack in detail
 
@@ -124,7 +139,7 @@ frontend/
 docs/                          screenshots, architecture, runbook, ADRs, OpenAPI
 backend/Dockerfile             production API image
 docker-compose.yml             local Mongo and optional full API profile
-.github/workflows/ci.yml       API tests, syntax check, frontend lint/build, Docker image
+.github/workflows/ci.yml       API tests, citation gates, Playwright, lint/build, Docker
 ```
 
 ## Run it locally
@@ -229,22 +244,26 @@ cd backend
 npm test
 ```
 
-`npm test` runs `node --test`. The suite creates an in-memory MongoDB and covers eleven cases: health, readiness, registration validation, duplicate accounts, unverified-login rejection, the demo session, guest rejection, unknown share links, library auth, and the full upload → ingest → search → public-source → delete path. It does not call Groq, Mistral, or Tavily.
-
-The frontend has no unit-test script. CI runs:
+`npm test` runs `node --test`. The suite creates an in-memory MongoDB and covers fourteen cases: health, readiness, registration validation, duplicate accounts, unverified-login rejection, the demo session, guest rejection, unknown share links, library auth, the full upload → ingest → search → public-source → delete path, and three retrieval-metric checks. It does not call Groq, Mistral, or Tavily.
 
 ```bash
-cd frontend
+cd backend
+npm run eval:citations:check   # retrieval gates over the fixture library
+
+cd ../frontend
 npm run lint
 npm run build
+npm run test:e2e               # Playwright: demo login, upload, search, delete
 ```
+
+The Playwright test starts the API with an in-memory MongoDB and a demo session. It does not need provider keys or the deployed database.
 
 ## Deployment
 
 - **Web:** `frontend/vercel.json` proxies `/api/:path*` to `https://research-desk-api.onrender.com/api/:path*` and rewrites every other path to `index.html`, so `/share/:shareId` resolves in the SPA.
 - **API:** the live service runs on Render's free plan at https://research-desk-api.onrender.com. The first request after idle can take about 50 seconds.
 - **Database:** MongoDB Atlas.
-- **CI:** `.github/workflows/ci.yml` runs the API tests on Node 22 with a syntax check, then runs frontend lint and build.
+- **CI:** `.github/workflows/ci.yml` runs the API tests, citation retrieval gates, syntax check, Playwright library flow, frontend lint/build, and a Docker image build.
 - **Production URLs:** set `FRONTEND_URL` (or `SHARE_BASE_URL`) to the public web origin so share responses return usable links. The frontend also copies the current origin's `/share/:shareId` URL regardless.
 
 ## Limits and notes
@@ -257,6 +276,9 @@ npm run build
 - The demo threads are static examples, not live answers. Everything added by visitors is shared with later visitors.
 - The project has no billing; it is a portfolio build, not a commercial product.
 - The API trusts one proxy hop so Render's forwarded client IPs work with the per-IP limiters.
+- Library search is lexical-gated: a query whose terms do not appear in a chunk or title returns nothing rather than a weak semantic guess. Synonyms and stemming are not implemented.
+- The citation evaluation is a fifteen-query fixture, not a production benchmark. It measures retrieval, not whether the assistant cites the right sentence.
+- Playwright runs against an in-memory MongoDB and mock provider keys; it is not a live end-to-end test of Groq, Mistral, or Tavily.
 
 ## License
 

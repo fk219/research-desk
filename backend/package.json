@@ -6,7 +6,10 @@
   "scripts": {
     "test": "node --test",
     "start": "node server.js",
-    "dev": "npx nodemon server.js"
+    "dev": "npx nodemon server.js",
+    "eval:citations": "node scripts/evaluate-citations.js",
+    "eval:citations:check": "node scripts/evaluate-citations.js --check",
+    "start:e2e": "node scripts/e2e-server.js"
   },
   "keywords": [],
   "author": "",
