@@ -8,9 +8,9 @@ const DEMO_USERNAME = "demo_researcher"
 
 const DEMO_THREADS = [
     {
-        title: "Demo · Verifying an AI research answer",
+        title: "Verifying an AI research answer",
         question: "What should I check before I trust an AI-generated research summary?",
-        answer: `> **Demo note.** This is a static example answer, seeded so the demo desk has something to read. It was not generated live. Ask your own question to run a real web search.
+        answer: `> **Example note.** This is a static example answer, seeded so the demo desk has something to read. It was not generated live. Ask your own question to run a real web search.
 
 A research summary is only as trustworthy as the trail behind it. Before you reuse one, check four things:
 
@@ -39,9 +39,9 @@ The useful test is not "does this sound right?" but "could a colleague reproduce
         ]
     },
     {
-        title: "Demo · Carbon removal, ranked",
+        title: "Carbon removal, ranked",
         question: "Which carbon removal methods are most likely to matter at scale?",
-        answer: `> **Demo note.** Static example answer for the demo desk. No live search was run for this thread.
+        answer: `> **Example note.** Static example answer for the demo desk. No live search was run for this thread.
 
 There is no single winner; the methods differ in cost, permanence and where they can be deployed.
 
@@ -70,9 +70,9 @@ A useful portfolio mixes near-term restoration with durable removal, and tracks 
         ]
     },
     {
-        title: "Demo · A debounce hook, reviewed",
+        title: "A debounce hook, reviewed",
         question: "Write a performant debounce hook in React and explain the edge cases.",
-        answer: `> **Demo note.** Static example answer for the demo desk. No live search was run for this thread.
+        answer: `> **Example note.** Static example answer for the demo desk. No live search was run for this thread.
 
 The smallest reliable version stores the timer in a ref and clears it on cleanup:
 
