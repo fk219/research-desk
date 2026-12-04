@@ -42,7 +42,7 @@ The result is a reading note, not a disposable reply.
 - **Demo desk.** One click opens a shared account with three clearly labelled static example threads. No email verification is needed.
 - **Private document library.** Upload text or Markdown, index it in the background, search it with hybrid local embeddings + keyword ranking, and let the assistant cite it alongside live web sources. Re-ingest and delete are supported; uploads are scoped to the owner.
 - **Abuse limits.** 25 answered questions per user per UTC day, plus per-IP limits on auth, account changes, demo entry, and message sends.
-- **Library limits.** Documents are text/Markdown JSON up to 200,000 characters. Embeddings are local hash-256 vectors, so a chunk must share a term with the query before the vector can rerank it. Ingestion runs in-process rather than in a durable external queue.
+- **Library limits.** Documents are text/Markdown JSON up to 200,000 characters. Embeddings are local hash-256 vectors, so a chunk must share a term with the query before the vector can rerank it. Ingestion jobs are Mongo-backed and claimed atomically; workers run inside the API process and poll the queue, so jobs survive a restart without an external broker.
 
 ## Screens
 
@@ -248,7 +248,7 @@ cd backend
 npm test
 ```
 
-`npm test` runs `node --test`. The suite creates an in-memory MongoDB and covers fourteen cases: health, readiness, registration validation, duplicate accounts, unverified-login rejection, the demo session, guest rejection, unknown share links, library auth, the full upload → ingest → search → public-source → delete path, and three retrieval-metric checks. It does not call Groq, Mistral, or Tavily.
+`npm test` runs `node --test`. The suite creates an in-memory MongoDB and covers thirty-one cases: health, readiness, registration validation, duplicate accounts, unverified-login rejection, verification links, the demo session, guest rejection, logout and session revocation, password changes, account export/deletion, chat CRUD and sharing, unknown share links, library auth, ownership, validation, atomic job claims, the full upload → ingest → search → public-source → delete path, and three retrieval-metric checks. It does not call Groq, Mistral, or Tavily.
 
 ```bash
 cd backend

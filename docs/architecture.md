@@ -35,7 +35,7 @@ The retrieval path has a fixture evaluation: eight documents, twelve answerable 
 
 ### Ingestion is asynchronous
 
-Uploading a document returns `202` with a document and job id. An in-process worker marks the job `processing`, builds chunks, and marks it `ready` or `failed`. Jobs interrupted by a restart are resumed on boot. The durable-queue migration is the next scale step.
+Uploading a document returns `202` with a document and job id. A worker atomically claims the next queued job from MongoDB, marks it `processing`, builds chunks, and marks it `ready` or `failed`. Jobs interrupted by a restart are reset to queued and picked up again. Multiple API instances can share the queue without claiming the same job.
 
 ### Quotas are per user per day
 
@@ -65,7 +65,7 @@ Message creation checks the daily quota before creating a chat or calling a mode
 - Library embeddings are local hash-256 vectors, not transformer embeddings.
 - Retrieval requires a shared term; synonym-only paraphrases return nothing.
 - The citation evaluation is a hand-written fixture, not a production benchmark.
-- The ingestion worker is in-process, not a durable queue.
+- The ingestion queue is MongoDB-backed and claimed atomically. Workers still run inside the API process; there is no external broker.
 - Document ingestion accepts text and Markdown JSON, not PDF/binary uploads yet.
 - No citation-quality evaluation set yet.
 - Render free-tier cold starts affect first response latency.

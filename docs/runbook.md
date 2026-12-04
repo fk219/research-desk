@@ -66,14 +66,14 @@ Promote the previous Vercel deployment and roll back the Render service. Chat da
 3. Search `GET /api/library/search?q=...`.
 4. The assistant can use `search_library` automatically when the user has ready documents.
 
-Jobs are in-process. On restart, queued/processing jobs are resumed by the server.
+Jobs are stored in MongoDB and claimed atomically. On restart, queued/processing jobs are reset and picked up by the worker poller.
 
 ## Known limits
 
 - Library embeddings are local hash-256 vectors, not transformer embeddings.
 - Retrieval is lexical-gated: a chunk must share a term with the query before its vector can rank it. Paraphrases with no shared term return no result.
 - Results below 45% of the top score are dropped, so the list is short by design.
-- The worker is in-process; there is no durable external queue.
+- The worker runs in-process but the queue is MongoDB-backed; there is no external broker.
 - Text/Markdown only; no PDF or binary parsing yet.
 - No citation evaluation benchmark yet.
 - Free-tier cold start can take 30–60 seconds.

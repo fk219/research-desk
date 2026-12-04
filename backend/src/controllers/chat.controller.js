@@ -348,6 +348,13 @@ const deleteChat = async (req, res) => {
     const userId = req.user.id
     const {chatId} = req.params
 
+    if (!mongoose.Types.ObjectId.isValid(chatId)) {
+        return res.status(404).json({
+            message: "Chat Not Found",
+            success: false
+        })
+    }
+
     const chat = await chatModel.findOneAndDelete({
         _id: chatId,
         user: userId

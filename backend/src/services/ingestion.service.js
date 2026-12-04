@@ -1,8 +1,7 @@
 import { ingestionJobModel, libraryChunkModel, libraryDocumentModel } from "../models/library.model.js"
 import { chunkText, embedText, makeShareId, tokenize } from "./library.service.js"
 
-const processJob = async (jobId) => {
-    const job = await ingestionJobModel.findById(jobId)
+const processJob = async (job) => {
     if (!job) return
 
     const document = await libraryDocumentModel.findOne({
@@ -19,8 +18,7 @@ const processJob = async (jobId) => {
 
     try {
         job.status = "processing"
-        job.attempts += 1
-        job.startedAt = new Date()
+        job.startedAt = job.startedAt || new Date()
         job.error = ""
         await job.save()
 
@@ -67,6 +65,45 @@ const processJob = async (jobId) => {
     }
 }
 
+const concurrency = () => Math.max(1, Number(process.env.INGESTION_CONCURRENCY || 2))
+const pollMs = () => Math.max(250, Number(process.env.INGESTION_POLL_MS || 1500))
+let active = 0
+let poller = null
+
+/**
+ * Claim exactly one queued job atomically. Two API instances can share the
+ * queue without processing the same row twice.
+ */
+export const claimNextJob = async () =>
+    ingestionJobModel.findOneAndUpdate(
+        { status: "queued" },
+        {
+            $set: { status: "processing", startedAt: new Date() },
+            $inc: { attempts: 1 }
+        },
+        { new: true, sort: { createdAt: 1 } }
+    )
+
+const pump = () => {
+    while (active < concurrency()) {
+        active += 1
+        void claimNextJob()
+            .then(async (job) => {
+                if (!job) return false
+                await processJob(job)
+                return true
+            })
+            .then((worked) => {
+                active -= 1
+                if (worked) pump()
+            })
+            .catch((error) => {
+                active -= 1
+                console.error("Library ingestion worker failed:", error.message)
+            })
+    }
+}
+
 export const enqueueDocument = async ({ documentId, userId }) => {
     const job = await ingestionJobModel.create({
         user: userId,
@@ -74,12 +111,7 @@ export const enqueueDocument = async ({ documentId, userId }) => {
         status: "queued"
     })
 
-    // In-process worker: the API returns immediately, while chunks are built
-    // in the background. A durable queue is the next scale step.
-    setImmediate(() => {
-        void processJob(job._id)
-    })
-
+    pump()
     return job
 }
 
@@ -92,9 +124,23 @@ export const resumeQueuedJobs = async () => {
             job.status = "queued"
             await job.save()
         }
-        setImmediate(() => {
-            void processJob(job._id)
-        })
     }
+    if (jobs.length) pump()
     return jobs.length
+}
+
+/**
+ * Polling is a safety net for jobs created by another API instance. Local
+ * enqueues still start immediately, so the latency is unchanged.
+ */
+export const startIngestionWorker = () => {
+    if (poller) return poller
+    poller = setInterval(() => pump(), pollMs())
+    poller.unref?.()
+    return poller
+}
+
+export const stopIngestionWorker = () => {
+    if (poller) clearInterval(poller)
+    poller = null
 }
