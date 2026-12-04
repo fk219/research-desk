@@ -69,6 +69,9 @@ const concurrency = () => Math.max(1, Number(process.env.INGESTION_CONCURRENCY |
 const pollMs = () => Math.max(250, Number(process.env.INGESTION_POLL_MS || 1500))
 let active = 0
 let poller = null
+let paused = false
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
  * Claim exactly one queued job atomically. Two API instances can share the
@@ -85,6 +88,7 @@ export const claimNextJob = async () =>
     )
 
 const pump = () => {
+    if (paused) return
     while (active < concurrency()) {
         active += 1
         void claimNextJob()
@@ -134,13 +138,17 @@ export const resumeQueuedJobs = async () => {
  * enqueues still start immediately, so the latency is unchanged.
  */
 export const startIngestionWorker = () => {
+    paused = false
     if (poller) return poller
     poller = setInterval(() => pump(), pollMs())
     poller.unref?.()
     return poller
 }
 
-export const stopIngestionWorker = () => {
+export const stopIngestionWorker = async () => {
+    paused = true
     if (poller) clearInterval(poller)
     poller = null
+    const deadline = Date.now() + 5_000
+    while (active > 0 && Date.now() < deadline) await sleep(25)
 }

@@ -19,7 +19,7 @@ const { userModel } = await import('../src/models/user.model.js');
 const { chatModel } = await import('../src/models/chat.model.js');
 const { messageModel } = await import('../src/models/message.model.js');
 const { libraryDocumentModel, ingestionJobModel } = await import('../src/models/library.model.js');
-const { claimNextJob } = await import('../src/services/ingestion.service.js');
+const { claimNextJob, startIngestionWorker, stopIngestionWorker } = await import('../src/services/ingestion.service.js');
 
 let mongod;
 let owner;
@@ -340,6 +340,9 @@ test('library document reads, reingest, and job lookup validate ownership', asyn
 });
 
 test('library ingestion claims are atomic across workers', async () => {
+  // The API tests before this one start the background worker through
+  // enqueueDocument. Pause it so this test owns both queued rows.
+  await stopIngestionWorker()
   const first = await libraryDocumentModel.create({
     user: owner._id,
     title: 'Claim one',
@@ -361,6 +364,7 @@ test('library ingestion claims are atomic across workers', async () => {
   const ids = claims.filter(Boolean).map((job) => String(job._id));
   assert.equal(ids.length, 2);
   assert.equal(new Set(ids).size, 2);
+  startIngestionWorker();
 });
 
 test('library document creation validates title, content, and kind boundaries', async () => {
