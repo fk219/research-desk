@@ -8,6 +8,8 @@
 
 ResearchDesk is a research workspace where every answer is stored as a reading note with numbered sources. Ask a question and the API searches the live web with Tavily, reasons over the results with Groq, and files the answer, its citations, and the source cards into a thread you can reopen, organise, export, or share. It is built for researchers, analysts, students, writers, and developers who need to defend or reuse an answer later. Part of [Furqan Khan's portfolio](https://furqankhan.dev).
 
+The sign-in page shows the product's evidence before asking for credentials: a pinned specimen note carries a query, an answer, and its numbered trail.
+
 **Live:** https://researchdesk.furqankhan.dev · **Source:** https://github.com/fk219/research-desk · **Case study:** https://furqankhan.dev
 
 ## What it is
