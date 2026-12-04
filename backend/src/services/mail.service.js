@@ -1,40 +1,42 @@
-import nodemailer from "nodemailer"
+const RESEND_ENDPOINT = 'https://api.resend.com/emails'
 
-const hasMailConfig = Boolean(process.env.GOOGLE_USER && process.env.GOOGLE_PASSWORD)
+const resendKey = () => process.env.RESEND_API_KEY || ''
+const fromAddress = () => process.env.EMAIL_FROM || 'no-reply@furqankhan.dev'
+const replyTo = () => process.env.EMAIL_REPLY_TO || undefined
 
-const transporter = hasMailConfig
-    ? nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-            user: process.env.GOOGLE_USER,
-            pass: process.env.GOOGLE_PASSWORD
-        }
-    })
-    : null
-
-if (transporter) {
-    transporter.verify()
-    .then(() => {console.log("Email transporter is ready to send emails")})
-    .catch((error) => {console.error("Error occurred while verifying email transporter:", error)})
-}
+export const isMailConfigured = () => Boolean(resendKey())
 
 const sendEmail = async (to, subject, html, text) => {
-    if (!transporter) {
-        console.warn("Email is not configured. Skipping message:", subject)
-        return
+    if (!resendKey()) {
+        console.warn('Email is not configured. Skipping message:', subject)
+        return null
     }
 
-    const mailOptions = {
-        from: process.env.GOOGLE_USER,
-        to,
-        subject,
-        html,
-        text
+    const response = await fetch(RESEND_ENDPOINT, {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${resendKey()}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            from: fromAddress(),
+            to: [to],
+            subject,
+            html,
+            ...(text ? { text } : {}),
+            ...(replyTo() ? { reply_to: replyTo() } : {})
+        })
+    })
+
+    const payload = await response.json().catch(() => null)
+
+    if (!response.ok) {
+        const message = payload?.message || `Resend returned ${response.status}`
+        throw new Error(`Email delivery failed: ${message}`)
     }
 
-    const details = await transporter.sendMail(mailOptions)
-
-    console.log("Email sent successfully:", details)
+    console.log('Email sent successfully:', payload?.id || 'accepted')
+    return payload
 }
 
-export {sendEmail}
+export { sendEmail }
