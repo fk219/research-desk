@@ -74,7 +74,7 @@ The lexical gate is deliberate. Hash-256 vectors are not transformer embeddings,
 | Retrieval | Tavily (`@tavily/core`) | Searches the live web and returns up to five results per tool call. |
 | Reasoning | Groq `openai/gpt-oss-120b` via `@langchain/groq` and LangChain `createAgent` | Chooses the search query, reads the results, and streams the answer. Mistral Small is used instead when `GROQ_API_KEY` is absent. |
 | Auth and security | JWT httpOnly cookie, bcryptjs, `tokenVersion`, Helmet, express-rate-limit, CORS allowlist | One-day sessions, session revocation, password hashing, security headers, and per-IP limits. |
-| Email | Nodemailer with a Gmail app password | Sends the registration verification link. |
+| Email | Resend HTTP API | Sends the registration verification link from `no-reply@furqankhan.dev`. |
 | Hosting and CI | Vercel, Render, MongoDB Atlas, GitHub Actions | SPA and API proxy on Vercel; API on Render; database on Atlas; CI runs API tests plus frontend lint and build. |
 
 ## Architecture
@@ -123,7 +123,7 @@ backend/
       internet.service.js      Tavily adapter
       demo.service.js          shared demo account + idempotent seed
       quota.service.js         daily answered-question quota
-      mail.service.js          Nodemailer transport
+      mail.service.js          Resend email adapter
     models/                    User, Chat, Message
     validator/                 registration and login validation
   test/api.test.js             node:test API suite
@@ -149,7 +149,7 @@ docker-compose.yml             local Mongo and optional full API profile
 - Node.js 22 (see `.nvmrc`)
 - MongoDB, local or Atlas
 - A Tavily API key and a Groq API key for live answers
-- A Gmail app password if you want registration emails; the demo desk does not need one
+- A Resend API key if you want registration emails; the demo desk does not need one
 
 ### Install
 
@@ -175,7 +175,9 @@ The API reads `backend/.env`. The values below are the keys from `backend/.env.e
 | `BACKEND_URL` | For email | Base URL used in verification links. |
 | `FRONTEND_URL` | For share links | Base URL used in email links and as the default share base. |
 | `CORS_ORIGINS` | No | Comma-separated allowed browser origins. Defaults to the live site plus localhost. |
-| `GOOGLE_USER` / `GOOGLE_PASSWORD` | For email | Gmail sender and app password. If unset, verification mail is skipped. |
+| `RESEND_API_KEY` | For email | Resend key that can send from `furqankhan.dev`. If unset, verification mail is skipped. |
+| `EMAIL_FROM` | No | Sender address. Defaults to `no-reply@furqankhan.dev`. |
+| `EMAIL_REPLY_TO` | No | Reply-to address, normally `furqank219@gmail.com`. |
 | `GROQ_API_KEY` | For answers | Primary model key. |
 | `MISTRAL_API_KEY` | No | Fallback model key, used when `GROQ_API_KEY` is absent. |
 | `TAVILY_API_KEY` | For answers | Web search key. |
