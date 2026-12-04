@@ -4208,3 +4208,198 @@ html[data-theme="dark"] ::selection {
     padding-top: 18px;
   }
 }
+
+/* ---------------------------------------------------------------- */
+/* Auth specimen: the answer and its trail                           */
+/* ---------------------------------------------------------------- */
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 416px;
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: center;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.auth-specimen {
+  position: relative;
+  min-width: 0;
+  padding: 1rem 0;
+}
+
+.specimen-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.specimen-note {
+  position: relative;
+  width: min(440px, 100%);
+  margin: clamp(2.2rem, 5vw, 4rem) auto 0;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--oxblood);
+  background: var(--card);
+  box-shadow: 18px 20px 0 rgba(21, 24, 27, 0.06), 0 30px 60px -42px rgba(21, 24, 27, 0.6);
+  transform: rotate(-1.1deg);
+}
+
+.specimen-pin {
+  position: absolute;
+  top: -0.38rem;
+  left: 50%;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--oxblood);
+  box-shadow: 0 2px 3px rgba(21, 24, 27, 0.25);
+}
+
+.specimen-kicker {
+  margin: 0;
+  color: var(--oxblood);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.specimen-query {
+  margin: 0.9rem 0 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.specimen-answer {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  line-height: 1.7;
+
+  sup {
+    margin-left: 0.1rem;
+    color: var(--oxblood);
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    vertical-align: super;
+  }
+}
+
+.specimen-sources {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+  list-style: none;
+}
+
+.specimen-sources li {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  gap: 0.7rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.specimen-sources li > span {
+  display: flex;
+  width: 1.55rem;
+  height: 1.55rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hairline-strong);
+  color: var(--oxblood);
+  font-family: var(--mono);
+  font-size: 0.48rem;
+}
+
+.specimen-sources b {
+  display: block;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.specimen-sources em {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.03em;
+}
+
+.specimen-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.specimen-caption {
+  max-width: 24rem;
+  margin: 2rem auto 0;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .auth-layout {
+    grid-template-columns: 416px;
+    justify-content: center;
+  }
+
+  .auth-specimen {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .auth-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Dark-room readability fixes */
+html[data-theme="dark"] .field-input {
+  background: var(--card-deep);
+}
+
+html[data-theme="dark"] .auth-why {
+  background: var(--card-deep);
+}
+
+html[data-theme="dark"] .specimen-note {
+  box-shadow: 18px 20px 0 rgba(0, 0, 0, 0.35), 0 30px 60px -42px rgba(0, 0, 0, 0.8);
+}
