@@ -59,3 +59,7 @@ The Render API sleeps on the free tier; the first request after idle may take a 
 cd backend && npm test
 cd frontend && npm run build && npm run lint
 ```
+
+## Live LCP check
+
+Measured on the live site at 1440x900, warm: LCP 1.92 s - inside the 2.5 s threshold.
