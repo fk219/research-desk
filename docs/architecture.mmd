@@ -1,0 +1,13 @@
+flowchart LR
+  W[React 19 + Redux SPA] -->|/api SSE| API[Express 5 API]
+  API --> AUTH[Cookie auth<br/>tokenVersion revocation]
+  API --> Q[Daily quota<br/>25 answers / UTC day]
+  API --> AG[LangChain agent<br/>Groq gpt-oss-120b]
+  AG -->|search_internet| TV[Tavily web search]
+  TV -->|source cards| AG
+  AG -->|stream chunks| W
+  API --> LIB[Document library<br/>hash-256 hybrid retrieval]
+  API --> ING[Ingestion queue<br/>atomic Mongo claims]
+  API --> DB[(MongoDB<br/>threads + messages + sources)]
+  API --> EM[Resend email]
+  API --> SH[Public share<br/>read-only payload]
