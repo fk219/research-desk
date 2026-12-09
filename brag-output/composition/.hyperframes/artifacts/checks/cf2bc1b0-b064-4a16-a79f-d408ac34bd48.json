@@ -1,0 +1,1345 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 6,
+    "warningCount": 16,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: karla. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s1-strike\"> has data-start=\"1.25\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s1-strike",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s1-hook.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"1.25\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s1-land\"> has data-start=\"1.4\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s1-land",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s1-hook.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"1.4\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s1-hook.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font families used without @font-face declaration: karla, fraunces. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s1-hook.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s2-tick1\"> has data-start=\"1.0\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s2-tick1",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s2-capture.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"1.0\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s2-tick2\"> has data-start=\"1.6\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s2-tick2",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s2-capture.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"1.6\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s2-tick3\"> has data-start=\"2.2\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s2-tick3",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s2-capture.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"2.2\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s2-capture.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font families used without @font-face declaration: karla, fraunces. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s2-capture.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s3-flip\"> has data-start=\"1.75\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s3-flip",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s3-resolve.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"1.75\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s3-resolve.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font families used without @font-face declaration: karla, fraunces. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s3-resolve.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s4-t1\"> has data-start=\"1.25\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s4-t1",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s4-gate.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"1.25\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s4-t2\"> has data-start=\"1.9\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s4-t2",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s4-gate.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"1.9\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s4-t3\"> has data-start=\"2.95\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s4-t3",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s4-gate.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"2.95\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s4-gate.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font families used without @font-face declaration: karla, fraunces. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s4-gate.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<audio id=\"s5-land\"> has data-start=\"0.35\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s5-land",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s5-outro.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"0.35\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s5-outro.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font families used without @font-face declaration: karla, fraunces. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\compositions\\s5-outro.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      }
+    ],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 0,
+    "infoCount": 6,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 1.495,
+        "selector": "#s1-record > em:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 112,
+          "top": 634.18,
+          "right": 1489.72,
+          "bottom": 1021.68,
+          "width": 1377.72,
+          "height": 387.5
+        },
+        "containerSelector": "#cap1-text",
+        "text": "a record.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-hook.html",
+        "bbox": {
+          "x": 112,
+          "y": 634.18,
+          "width": 1377.72,
+          "height": 387.5
+        },
+        "firstSeen": 1.495,
+        "lastSeen": 3.363,
+        "occurrences": 16,
+        "heldMs": 1867.9999999999998,
+        "times": [
+          1.495,
+          1.619,
+          1.744,
+          1.869,
+          1.993,
+          2.118,
+          2.242,
+          2.367,
+          2.491,
+          2.616,
+          2.741,
+          2.865,
+          2.99,
+          3.114,
+          3.239,
+          3.363
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 8.478,
+        "selector": "#s2-capture",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 120,
+          "top": 924,
+          "right": 796.81,
+          "bottom": 956,
+          "width": 676.81,
+          "height": 32
+        },
+        "containerSelector": "#cap2-text",
+        "text": "captured server-side, when the search tool runs",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 7.4,
+          "end": 9
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-capture.html",
+        "bbox": {
+          "x": 120,
+          "y": 924,
+          "width": 676.81,
+          "height": 32
+        },
+        "firstSeen": 8.478,
+        "lastSeen": 8.478,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.478
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 8.478,
+        "selector": "#s2-capture",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 120,
+          "top": 924,
+          "right": 796.81,
+          "bottom": 956,
+          "width": 676.81,
+          "height": 32
+        },
+        "containerSelector": "#cap2-text",
+        "text": "captured server-side, when the search tool runs",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-capture.html",
+        "bbox": {
+          "x": 120,
+          "y": 924,
+          "width": 676.81,
+          "height": 32
+        },
+        "firstSeen": 7.474,
+        "lastSeen": 8.595,
+        "occurrences": 11,
+        "heldMs": 1121.0000000000005,
+        "times": [
+          7.474,
+          7.599,
+          7.723,
+          7.848,
+          7.973,
+          8.097,
+          8.222,
+          8.346,
+          8.471,
+          8.478,
+          8.595
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 18.167,
+        "selector": "#s4-m1 > p:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 154,
+          "top": 1074,
+          "right": 359.2,
+          "bottom": 1098,
+          "width": 205.2,
+          "height": 24
+        },
+        "containerSelector": "#main",
+        "text": "citation precision",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 18
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-gate.html",
+        "bbox": {
+          "x": 154,
+          "y": 1074,
+          "width": 205.2,
+          "height": 24
+        },
+        "firstSeen": 18.167,
+        "lastSeen": 18.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 18.167,
+        "selector": "#s4-m2 > p:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 724,
+          "top": 1074,
+          "right": 1043.2,
+          "bottom": 1098,
+          "width": 319.2,
+          "height": 24
+        },
+        "containerSelector": "#main",
+        "text": "unanswerable false-positives",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 18
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-gate.html",
+        "bbox": {
+          "x": 724,
+          "y": 1074,
+          "width": 319.2,
+          "height": 24
+        },
+        "firstSeen": 18.167,
+        "lastSeen": 18.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 18.167,
+        "selector": "#s4-m3 > p:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1294,
+          "top": 1074,
+          "right": 1567.61,
+          "bottom": 1098,
+          "width": 273.61,
+          "height": 24
+        },
+        "containerSelector": "#main",
+        "text": "MRR on the citation eval",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 18
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-gate.html",
+        "bbox": {
+          "x": 1294,
+          "y": 1074,
+          "width": 273.61,
+          "height": 24
+        },
+        "firstSeen": 18.167,
+        "lastSeen": 18.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 18.167,
+        "selector": "#s4-m1",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 120,
+          "top": 880,
+          "right": 660,
+          "bottom": 1144.64,
+          "width": 540,
+          "height": 264.64
+        },
+        "containerSelector": "#main",
+        "text": "92.3% citation precision",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 64.64
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-gate.html",
+        "bbox": {
+          "x": 120,
+          "y": 880,
+          "width": 540,
+          "height": 264.64
+        },
+        "firstSeen": 18.167,
+        "lastSeen": 18.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 18.167,
+        "selector": "#s4-m2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 690,
+          "top": 880,
+          "right": 1230,
+          "bottom": 1144.64,
+          "width": 540,
+          "height": 264.64
+        },
+        "containerSelector": "#main",
+        "text": "0% unanswerable false-positives",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 64.64
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-gate.html",
+        "bbox": {
+          "x": 690,
+          "y": 880,
+          "width": 540,
+          "height": 264.64
+        },
+        "firstSeen": 18.167,
+        "lastSeen": 18.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.167
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 18.167,
+        "selector": "#s4-m3",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1260,
+          "top": 880,
+          "right": 1800,
+          "bottom": 1144.64,
+          "width": 540,
+          "height": 264.64
+        },
+        "containerSelector": "#main",
+        "text": "1.000 MRR on the citation eval",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "bottom": 64.64
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-gate.html",
+        "bbox": {
+          "x": 1260,
+          "y": 880,
+          "width": 540,
+          "height": 264.64
+        },
+        "firstSeen": 18.167,
+        "lastSeen": 18.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.167
+        ]
+      }
+    ],
+    "duration": 21.8,
+    "samples": [
+      1.211,
+      3.633,
+      6.056,
+      8.478,
+      10.9,
+      13.322,
+      15.744,
+      18.167,
+      20.589
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 9,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.211,
+      6.056,
+      10.9,
+      15.744,
+      20.589
+    ],
+    "checked": 38,
+    "passed": 38
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 11 text elements stay under it for 0.5 s or more, the smallest \"retrieved · stored at search time\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "retrieved · stored at search time",
+        "selector": "#s2-chip1 > span:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-capture.html",
+        "bbox": {
+          "x": 1292.86,
+          "y": 299.39,
+          "width": 356.4,
+          "height": 23
+        },
+        "time": 4.983,
+        "times": [
+          4.111,
+          4.983,
+          4.983,
+          4.983,
+          5.606,
+          5.606,
+          5.606,
+          6.104,
+          6.104,
+          6.104,
+          7.599
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 3.987,
+        "elements": [
+          {
+            "selector": "#s2-chip1 > span:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "retrieved · stored at search time",
+            "fontPx": 18,
+            "time": 4.983,
+            "seconds": 3.987
+          },
+          {
+            "selector": "#s2-chip2 > span:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "retrieved · stored at search time",
+            "fontPx": 18,
+            "time": 5.606,
+            "seconds": 3.364
+          },
+          {
+            "selector": "#s2-chip3 > span:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "retrieved · stored at search time",
+            "fontPx": 18,
+            "time": 6.104,
+            "seconds": 2.866
+          },
+          {
+            "selector": "span.s2-note-head",
+            "text": "Reading note 01",
+            "fontPx": 20,
+            "time": 4.111,
+            "seconds": 4.859
+          },
+          {
+            "selector": "#s2-chip1 > span:nth-of-type(2)",
+            "text": "ib.bankingrates.example",
+            "fontPx": 24,
+            "time": 4.983,
+            "seconds": 3.987
+          },
+          {
+            "selector": "#s2-chip2 > span:nth-of-type(2)",
+            "text": "central-bank.brief.example",
+            "fontPx": 24,
+            "time": 5.606,
+            "seconds": 3.364
+          },
+          {
+            "selector": "#s2-chip3 > span:nth-of-type(2)",
+            "text": "market-notes.example",
+            "fontPx": 24,
+            "time": 6.104,
+            "seconds": 2.866
+          },
+          {
+            "selector": "#s2-capture",
+            "text": "captured server-side, when the search tool runs",
+            "fontPx": 24,
+            "time": 7.599,
+            "seconds": 1.371
+          },
+          {
+            "selector": "#s2-chip1 > span:nth-of-type(1)",
+            "text": "[1]",
+            "fontPx": 26,
+            "time": 4.983,
+            "seconds": 3.987
+          },
+          {
+            "selector": "#s2-chip2 > span:nth-of-type(1)",
+            "text": "[2]",
+            "fontPx": 26,
+            "time": 5.606,
+            "seconds": 3.364
+          },
+          {
+            "selector": "#s2-chip3 > span:nth-of-type(1)",
+            "text": "[3]",
+            "fontPx": 26,
+            "time": 6.104,
+            "seconds": 2.866
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"captured server-side, when the search tool runs\" (8 words) is on screen 1.40 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "captured server-side, when the search tool runs",
+        "selector": "#s2-capture",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-capture.html",
+        "bbox": {
+          "x": 120,
+          "y": 926.2,
+          "width": 676.81,
+          "height": 32
+        },
+        "time": 7.505,
+        "words": 8,
+        "seconds": 1.402,
+        "floorSeconds": 2.175,
+        "measured": [
+          {
+            "time": 7.225,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.35,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.474,
+            "opacity": 0.47,
+            "heightPx": 32
+          },
+          {
+            "time": 7.599,
+            "opacity": 0.84,
+            "heightPx": 32
+          },
+          {
+            "time": 7.723,
+            "opacity": 0.99,
+            "heightPx": 32
+          },
+          {
+            "time": 7.848,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 7.973,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 8.471,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 8.595,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 8.72,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 8.845,
+            "opacity": 0.77,
+            "heightPx": 32
+          },
+          {
+            "time": 8.969,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.094,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.218,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"cited in the streamed answer\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "cited in the streamed answer",
+        "selector": "p.s3-cite-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-resolve.html",
+        "bbox": {
+          "x": 865.47,
+          "y": 318.06,
+          "width": 279.06,
+          "height": 24
+        },
+        "time": 9.343,
+        "times": [
+          9.343,
+          10.962,
+          10.962
+        ],
+        "fontPx": 21,
+        "floorPx": 28,
+        "seconds": 3.987,
+        "elements": [
+          {
+            "selector": "p.s3-cite-sub",
+            "text": "cited in the streamed answer",
+            "fontPx": 21,
+            "time": 9.343,
+            "seconds": 3.987
+          },
+          {
+            "selector": "div.s3-source-meta > span:nth-of-type(1)",
+            "text": "central-bank.brief.example",
+            "fontPx": 21.98,
+            "time": 10.962,
+            "seconds": 2.368
+          },
+          {
+            "selector": "span.s3-source-verify",
+            "text": "given to the model, in full",
+            "fontPx": 21.98,
+            "time": 10.962,
+            "seconds": 2.368
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"citation precision\" at 19 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "citation precision",
+        "selector": "#s4-m1 > p:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-gate.html",
+        "bbox": {
+          "x": 154,
+          "y": 1075.73,
+          "width": 205.2,
+          "height": 4.27
+        },
+        "time": 16.568,
+        "times": [
+          14.824,
+          14.824,
+          15.447,
+          15.447,
+          16.568,
+          16.817,
+          17.191
+        ],
+        "fontPx": 19,
+        "floorPx": 28,
+        "seconds": 1.994,
+        "elements": [
+          {
+            "selector": "#s4-m1 > p:nth-of-type(2)",
+            "text": "citation precision",
+            "fontPx": 19,
+            "time": 16.568,
+            "seconds": 1.994
+          },
+          {
+            "selector": "#s4-m2 > p:nth-of-type(2)",
+            "text": "unanswerable false-positives",
+            "fontPx": 19,
+            "time": 16.817,
+            "seconds": 1.745
+          },
+          {
+            "selector": "#s4-m3 > p:nth-of-type(2)",
+            "text": "MRR on the citation eval",
+            "fontPx": 19,
+            "time": 17.191,
+            "seconds": 1.371
+          },
+          {
+            "selector": "span.s4-row-tag.s4-row-tag--reject",
+            "text": "reject",
+            "fontPx": 24,
+            "time": 14.824,
+            "seconds": 3.738
+          },
+          {
+            "selector": "span.s4-row-tag.s4-row-tag--pass",
+            "text": "rerank",
+            "fontPx": 24,
+            "time": 15.447,
+            "seconds": 3.115
+          },
+          {
+            "selector": "#s4-row1 > span:nth-of-type(2)",
+            "text": "chunk: \"onboarding checklist for new hires\" — no shared term, no cosine score",
+            "fontPx": 25,
+            "time": 14.824,
+            "seconds": 3.738
+          },
+          {
+            "selector": "#s4-row2 > span:nth-of-type(2)",
+            "text": "chunk: \"gateway fees and settlement timing\" — shares terms, cosine reranks it",
+            "fontPx": 25,
+            "time": 15.447,
+            "seconds": 3.115
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"The thread is the record.\" (5 words) is on screen 1.97 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "The thread is the record.",
+        "selector": "#s5-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-outro.html",
+        "bbox": {
+          "x": 118,
+          "y": 627.84,
+          "width": 581.17,
+          "height": 67
+        },
+        "time": 19.838,
+        "words": 5,
+        "seconds": 1.966,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 19.558,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.682,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.807,
+            "opacity": 0.34,
+            "heightPx": 67
+          },
+          {
+            "time": 19.931,
+            "opacity": 0.76,
+            "heightPx": 67
+          },
+          {
+            "time": 20.056,
+            "opacity": 0.96,
+            "heightPx": 67
+          },
+          {
+            "time": 20.181,
+            "opacity": 1,
+            "heightPx": 67
+          },
+          {
+            "time": 20.305,
+            "opacity": 1,
+            "heightPx": 67
+          },
+          {
+            "time": 21.302,
+            "opacity": 1,
+            "heightPx": 67
+          },
+          {
+            "time": 21.426,
+            "opacity": 1,
+            "heightPx": 67
+          },
+          {
+            "time": 21.551,
+            "opacity": 1,
+            "heightPx": 67
+          },
+          {
+            "time": 21.675,
+            "opacity": 1,
+            "heightPx": 67
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"researchdesk.furqankhan.dev\" (3 words) is on screen 1.40 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "researchdesk.furqankhan.dev",
+        "selector": "#s5-links",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-outro.html",
+        "bbox": {
+          "x": 120,
+          "y": 742.39,
+          "width": 453.61,
+          "height": 37
+        },
+        "time": 20.407,
+        "words": 3,
+        "seconds": 1.397,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 20.056,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.181,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.305,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.43,
+            "opacity": 0.63,
+            "heightPx": 37
+          },
+          {
+            "time": 20.554,
+            "opacity": 0.95,
+            "heightPx": 37
+          },
+          {
+            "time": 20.679,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 20.803,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 21.302,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 21.426,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 21.551,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 21.675,
+            "opacity": 1,
+            "heightPx": 37
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 175
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

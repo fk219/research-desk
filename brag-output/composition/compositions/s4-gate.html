@@ -1,0 +1,160 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #e7e9e4;
+      font-family: "Inter", sans-serif;
+      color: #15181b;
+      overflow: hidden;
+    }
+    .s4-kicker {
+      position: absolute;
+      top: 72px;
+      left: 120px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(21, 24, 27, 0.55);
+    }
+    .s4-query {
+      position: absolute;
+      left: 120px;
+      top: 200px;
+      width: 1680px;
+      background: #f7f8f5;
+      border: 1px solid #c9ccc3;
+      border-radius: 8px;
+      padding: 26px 40px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      color: #15181b;
+    }
+    .s4-query em {
+      font-style: normal;
+      font-weight: 700;
+      color: #1f5f5b;
+    }
+    .s4-row {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      background: #f7f8f5;
+      border: 1px solid #c9ccc3;
+      border-radius: 8px;
+      padding: 30px 40px;
+      margin-bottom: 24px;
+      width: 1680px;
+      margin-left: 0;
+      opacity: 0;
+    }
+    .s4-row-tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      width: 190px;
+      flex-shrink: 0;
+    }
+    .s4-row-tag--reject { color: #7a2e2e; }
+    .s4-row-tag--pass { color: #1f5f5b; }
+    .s4-row-text {
+      font-size: 25px;
+      color: #343a3c;
+      line-height: 1.4;
+    }
+    .s4-rows {
+      position: absolute;
+      left: 120px;
+      top: 360px;
+    }
+    .s4-metrics {
+      position: absolute;
+      left: 120px;
+      top: 880px;
+      width: 1680px;
+      display: flex;
+      gap: 30px;
+    }
+    .s4-metric {
+      flex: 1;
+      background: #dde0d9;
+      border-radius: 8px;
+      padding: 26px 34px;
+      opacity: 0;
+    }
+    .s4-metric-num {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: #15181b;
+    }
+    .s4-metric-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 19px;
+      color: #5d6461;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-kicker-clip" class="clip" data-start="0.05" data-duration="5.15" data-track-index="1">
+      <p id="s4-kicker" class="s4-kicker">Private library · Hybrid retrieval</p>
+    </div>
+
+    <div id="s4-query-clip" class="clip" data-start="0.2" data-duration="5" data-track-index="2">
+      <div id="s4-query" class="s4-query">query: <em>"payment gateway fees"</em> — a chunk must share a term before cosine reranks</div>
+    </div>
+
+    <div id="s4-rows-clip" class="clip" data-start="1.1" data-duration="4.1" data-track-index="3">
+      <div id="s4-rows" class="s4-rows">
+        <div id="s4-row1" class="s4-row">
+          <span class="s4-row-tag s4-row-tag--reject">reject</span>
+          <span class="s4-row-text">chunk: "onboarding checklist for new hires" — no shared term, no cosine score</span>
+        </div>
+        <div id="s4-row2" class="s4-row">
+          <span class="s4-row-tag s4-row-tag--pass">rerank</span>
+          <span class="s4-row-text">chunk: "gateway fees and settlement timing" — shares terms, cosine reranks it</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s4-metrics-clip" class="clip" data-start="2.9" data-duration="2.3" data-track-index="4">
+      <div id="s4-metrics" class="s4-metrics">
+        <div id="s4-m1" class="s4-metric">
+          <p class="s4-metric-num">92.3%</p>
+          <p class="s4-metric-label">citation precision</p>
+        </div>
+        <div id="s4-m2" class="s4-metric">
+          <p class="s4-metric-num">0%</p>
+          <p class="s4-metric-label">unanswerable false-positives</p>
+        </div>
+        <div id="s4-m3" class="s4-metric">
+          <p class="s4-metric-num">1.000</p>
+          <p class="s4-metric-label">MRR on the citation eval</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SFX: verdict ticks -->
+    <audio id="s4-t1" data-start="1.25" data-duration="0.06" data-track-index="8" data-volume="0.5" src="assets/sfx/tick-soft.ogg"></audio>
+    <audio id="s4-t2" data-start="1.9" data-duration="0.06" data-track-index="8" data-volume="0.5" src="assets/sfx/tick-soft.ogg"></audio>
+    <audio id="s4-t3" data-start="2.95" data-duration="0.06" data-track-index="8" data-volume="0.5" src="assets/sfx/tick-soft.ogg"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s4-query", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 0.2);
+    tl.fromTo("#s4-row1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.25);
+    tl.fromTo("#s4-row2", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.9);
+    tl.fromTo("#s4-m1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.95);
+    tl.fromTo("#s4-m2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.25);
+    tl.fromTo("#s4-m3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.55);
+    tl.to(["#s4-kicker-clip", "#s4-query-clip", "#s4-rows-clip", "#s4-metrics-clip"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.85);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

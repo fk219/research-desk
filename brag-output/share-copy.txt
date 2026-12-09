@@ -1,0 +1,1 @@
+﻿ResearchDesk: a research chat where the thread is the record. The model searches the live web, the server captures the sources it was actually given, and every citation resolves to a real page. Hybrid retrieval with a lexical gate - precision published, not claimed.

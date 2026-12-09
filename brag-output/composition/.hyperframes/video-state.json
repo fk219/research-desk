@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "historyId": "f4800572-fcee-4db2-b2af-263efd6fe98b",
+  "currentRevision": "8d39bbb3-4746-46ee-aebf-bff9d79ff16b",
+  "pendingChanges": false,
+  "files": {
+    "assets/sfx/click.ogg": {
+      "hash": "ece1210c62ccae6c9ea4f4c59466d9d453d6b357c7d4b1a6c31196e5e6fea1bf",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\ec\\ece1210c62ccae6c9ea4f4c59466d9d453d6b357c7d4b1a6c31196e5e6fea1bf"
+    },
+    "assets/sfx/flip.ogg": {
+      "hash": "687a42c24e5d25be1a256f35a439fe858548fe76d43ccfb17db546618b0d36db",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\68\\687a42c24e5d25be1a256f35a439fe858548fe76d43ccfb17db546618b0d36db"
+    },
+    "assets/sfx/logo-land.ogg": {
+      "hash": "8a5c85c0009cfd985634e8fdb4e0350690be5d85fd49f43a90b35c7de0bef7c0",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\8a\\8a5c85c0009cfd985634e8fdb4e0350690be5d85fd49f43a90b35c7de0bef7c0"
+    },
+    "assets/sfx/tick-soft.ogg": {
+      "hash": "d0bc0fcba496d73df1da8c145e5330df75f87ab5a4f33a9b71461b006b5c338e",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\d0\\d0bc0fcba496d73df1da8c145e5330df75f87ab5a4f33a9b71461b006b5c338e"
+    },
+    "assets/voiceover.wav": {
+      "hash": "e6a0821faefc9180ff27c27981040cf02fabe31dd35ac5c9201c6ca55211479f",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\e6\\e6a0821faefc9180ff27c27981040cf02fabe31dd35ac5c9201c6ca55211479f"
+    },
+    "compositions/captions.html": {
+      "hash": "a48ad02e99af51df60b47098178130dce8daba1382c050f5c9096de13db3be44",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\a4\\a48ad02e99af51df60b47098178130dce8daba1382c050f5c9096de13db3be44"
+    },
+    "compositions/s1-hook.html": {
+      "hash": "4a5196e8b573e27744118e5aeecc3e10dd160fd731397da82f05b44b2e4e446d",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\4a\\4a5196e8b573e27744118e5aeecc3e10dd160fd731397da82f05b44b2e4e446d"
+    },
+    "compositions/s2-capture.html": {
+      "hash": "b1352ba5380ad3c4bbb60ae774739d8e54817c8832da0d292e12e5599a7a5cc2",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\b1\\b1352ba5380ad3c4bbb60ae774739d8e54817c8832da0d292e12e5599a7a5cc2"
+    },
+    "compositions/s3-resolve.html": {
+      "hash": "84732b25d3316031b7e6f35e35333ad498c09e08ff2f1dcc46dd6a740858d4d7",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\84\\84732b25d3316031b7e6f35e35333ad498c09e08ff2f1dcc46dd6a740858d4d7"
+    },
+    "compositions/s4-gate.html": {
+      "hash": "5a8a2a9f007197110aea40133e8a26dade1618a356c6dba567aa7a45cbcf55c8",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\5a\\5a8a2a9f007197110aea40133e8a26dade1618a356c6dba567aa7a45cbcf55c8"
+    },
+    "compositions/s5-outro.html": {
+      "hash": "0427ad7e446728e8c389a7d39439354aff7454a782c745060aed4d745d529298",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\04\\0427ad7e446728e8c389a7d39439354aff7454a782c745060aed4d745d529298"
+    },
+    "index.html": {
+      "hash": "ad399dc1ee09c282c1fed5365a2d216765d425c72f68bb4287f5b9be603a969b",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\ad\\ad399dc1ee09c282c1fed5365a2d216765d425c72f68bb4287f5b9be603a969b"
+    },
+    "assets/music/happy-beats-business-moves-vol-11-by-ende-dot-app.mp3": {
+      "hash": "364a546834db4c0c2e3b3240eb6df03e98b7362230154b04c5c614442f6660d7",
+      "content": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\36\\364a546834db4c0c2e3b3240eb6df03e98b7362230154b04c5c614442f6660d7"
+    }
+  },
+  "revisions": {
+    "42014716-fdf2-4846-892f-32a871537dda": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796807116448,
+      "endedAt": 1796807116469,
+      "files": {
+        "compositions/s1-hook.html": {
+          "before": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\01\\018fdfd8407946f122a0c3990c7375b172437d30fddc34ab14cfdd90a3ee822c",
+          "after": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\d2\\d25297a31a6ed4f363ef05936c19d13a8ec357f6c4096360761f8b8d455f6475"
+        },
+        "compositions/s2-capture.html": {
+          "before": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\34\\340ed746e240443c1c6e08b74139b6f407b052c5c04664c7ae1ba1c7d3044a96",
+          "after": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\ae\\aeb793c92f6e69ded6377fa6f7bd32a4c17ef0abc7bee64aee55d471e63a2d55"
+        }
+      }
+    },
+    "8d39bbb3-4746-46ee-aebf-bff9d79ff16b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796807273709,
+      "endedAt": 1796807273788,
+      "files": {
+        "compositions/captions.html": {
+          "before": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\a0\\a093f7d1de9ddb01dcb50a23b0d35e53129697894ed77afe05bf6ce8cdc268ee",
+          "after": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\a4\\a48ad02e99af51df60b47098178130dce8daba1382c050f5c9096de13db3be44"
+        },
+        "compositions/s1-hook.html": {
+          "before": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\d2\\d25297a31a6ed4f363ef05936c19d13a8ec357f6c4096360761f8b8d455f6475",
+          "after": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\4a\\4a5196e8b573e27744118e5aeecc3e10dd160fd731397da82f05b44b2e4e446d"
+        },
+        "compositions/s2-capture.html": {
+          "before": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\ae\\aeb793c92f6e69ded6377fa6f7bd32a4c17ef0abc7bee64aee55d471e63a2d55",
+          "after": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\b1\\b1352ba5380ad3c4bbb60ae774739d8e54817c8832da0d292e12e5599a7a5cc2"
+        },
+        "compositions/s3-resolve.html": {
+          "before": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\fc\\fc237dea3c3bbb50943669a55c0775ca0e5372d71cca01f7189acfb92022d6cf",
+          "after": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\84\\84732b25d3316031b7e6f35e35333ad498c09e08ff2f1dcc46dd6a740858d4d7"
+        },
+        "compositions/s4-gate.html": {
+          "before": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\47\\4709d1bcc992d36e919a4edc0e087c2665db8616ce26629418a5412a754d5cbb",
+          "after": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\5a\\5a8a2a9f007197110aea40133e8a26dade1618a356c6dba567aa7a45cbcf55c8"
+        },
+        "compositions/s5-outro.html": {
+          "before": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\aa\\aa1daf0f51d76894a3c54256365a2a7c5033089d60f1e76430cba24c349e8d3a",
+          "after": "C:\\Users\\HP\\.cache\\hyperframes\\history\\f4800572-fcee-4db2-b2af-263efd6fe98b\\blobs\\04\\0427ad7e446728e8c389a7d39439354aff7454a782c745060aed4d745d529298"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "8d39bbb3-4746-46ee-aebf-bff9d79ff16b",
+      "id": "a199f6d4-df93-4e11-94a3-808e9d45d53c"
+    },
+    "revisions": {
+      "42014716-fdf2-4846-892f-32a871537dda": [
+        {
+          "id": "9e0f9b71-b203-4bf8-a63b-f7015009157c",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796807135708,
+          "contentHash": "6264ae8f65f7ccfed8403b5cff43b14ed9bbf94e4e1dac05394de31176ce6da1",
+          "revision": "42014716-fdf2-4846-892f-32a871537dda",
+          "inputFingerprint": "0899ff31d649e55bde87a6dceff84f8814a110ed192f7c1bc415d19a27954780",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "892dec3b-c2e5-429e-9887-968d4c691cc5"
+        }
+      ],
+      "8d39bbb3-4746-46ee-aebf-bff9d79ff16b": [
+        {
+          "id": "a199f6d4-df93-4e11-94a3-808e9d45d53c",
+          "scope": "project",
+          "report": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\a199f6d4-df93-4e11-94a3-808e9d45d53c.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796807293637,
+          "contentHash": "e4a4da47da22bef80650312b96508b0b52f413e0c1330a35d18d3ce12d157e91",
+          "revision": "8d39bbb3-4746-46ee-aebf-bff9d79ff16b",
+          "inputFingerprint": "c95111bb49f5b0213134187c624d68266837082524863742242ebceac6e3e6a1",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "cf2bc1b0-b064-4a16-a79f-d408ac34bd48",
+        "scope": "project",
+        "report": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\cf2bc1b0-b064-4a16-a79f-d408ac34bd48.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796807063325,
+        "contentHash": "7f56db4203a9637fdadf9b477d955f8fa46138bb7c87c37da770a6e23ff14cb7",
+        "revision": null,
+        "inputFingerprint": "8f8dc196f3fa77320d55f572d3a3e8f0e9dc939485f8098a1aca567ad9d651a3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "892dec3b-c2e5-429e-9887-968d4c691cc5",
+      "completedAt": 1796807414667,
+      "output": "E:\\FKodeLabs\\Portfolio Projects\\ResearchDesk\\brag-output\\brag.mp4",
+      "status": "completed",
+      "revision": "8d39bbb3-4746-46ee-aebf-bff9d79ff16b"
+    },
+    "retainedRevisions": [
+      "8d39bbb3-4746-46ee-aebf-bff9d79ff16b"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

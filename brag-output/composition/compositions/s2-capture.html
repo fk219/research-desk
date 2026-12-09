@@ -1,0 +1,168 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #e7e9e4;
+      font-family: "Inter", sans-serif;
+      color: #15181b;
+      overflow: hidden;
+    }
+    .s2-kicker {
+      position: absolute;
+      top: 72px;
+      left: 120px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(21, 24, 27, 0.55);
+    }
+    .s2-note {
+      position: absolute;
+      left: 120px;
+      top: 210px;
+      width: 940px;
+      background: #f7f8f5;
+      border: 1px solid #c9ccc3;
+      border-radius: 8px;
+      padding: 44px 50px;
+    }
+    .s2-note-head {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1f5f5b;
+      font-weight: 700;
+    }
+    .s2-q {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      margin-top: 18px;
+      color: #15181b;
+    }
+    .s2-line {
+      height: 16px;
+      border-radius: 8px;
+      background: #eef0ea;
+      margin-top: 26px;
+      overflow: hidden;
+    }
+    .s2-line-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 8px;
+      background: #15181b;
+    }
+    .s2-sources {
+      position: absolute;
+      left: 1180px;
+      top: 240px;
+      width: 640px;
+    }
+    .s2-chip {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #f7f8f5;
+      border: 1px solid #c9ccc3;
+      border-radius: 8px;
+      padding: 22px 28px;
+      margin-bottom: 26px;
+      opacity: 0;
+    }
+    .s2-chip-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: #7a2e2e;
+      width: 56px;
+      flex-shrink: 0;
+    }
+    .s2-chip-text {
+      font-size: 24px;
+      color: #15181b;
+      line-height: 1.35;
+    }
+    .s2-chip-text span {
+      display: block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 18px;
+      color: #5d6461;
+      margin-top: 4px;
+    }
+    .s2-capture {
+      position: absolute;
+      left: 120px;
+      top: 700px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      color: #5d6461;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div id="s2-kicker-clip" class="clip" data-start="0.05" data-duration="5.15" data-track-index="1">
+      <p id="s2-kicker" class="s2-kicker">The agent searches · The server keeps</p>
+    </div>
+
+    <div id="s2-note-clip" class="clip" data-start="0.15" data-duration="5.05" data-track-index="2">
+      <div id="s2-note" class="s2-note">
+        <span class="s2-note-head">Reading note 01</span>
+        <p class="s2-q">"How do banks set interbank rates?"</p>
+        <div class="s2-line"><span id="s2-f1" class="s2-line-fill"></span></div>
+        <div class="s2-line"><span id="s2-f2" class="s2-line-fill"></span></div>
+        <div class="s2-line"><span id="s2-f3" class="s2-line-fill"></span></div>
+      </div>
+    </div>
+
+    <div id="s2-sources-clip" class="clip" data-start="0.9" data-duration="4.3" data-track-index="3">
+      <div id="s2-sources" class="s2-sources">
+        <div id="s2-chip1" class="s2-chip">
+          <span class="s2-chip-num">[1]</span>
+          <span class="s2-chip-text">ib.bankingrates.example <span>retrieved · stored at search time</span></span>
+        </div>
+        <div id="s2-chip2" class="s2-chip">
+          <span class="s2-chip-num">[2]</span>
+          <span class="s2-chip-text">central-bank.brief.example <span>retrieved · stored at search time</span></span>
+        </div>
+        <div id="s2-chip3" class="s2-chip">
+          <span class="s2-chip-num">[3]</span>
+          <span class="s2-chip-text">market-notes.example <span>retrieved · stored at search time</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s2-capture-clip" class="clip" data-start="3.6" data-duration="1.6" data-track-index="4">
+      <p id="s2-capture" class="s2-capture">captured server-side, when the search tool runs</p>
+    </div>
+
+    <!-- SFX -->
+    <audio id="s2-tick1" data-start="1.0" data-duration="0.06" data-track-index="8" data-volume="0.45" src="assets/sfx/tick-soft.ogg"></audio>
+    <audio id="s2-tick2" data-start="1.6" data-duration="0.06" data-track-index="8" data-volume="0.45" src="assets/sfx/tick-soft.ogg"></audio>
+    <audio id="s2-tick3" data-start="2.2" data-duration="0.06" data-track-index="8" data-volume="0.45" src="assets/sfx/tick-soft.ogg"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s2-note", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.15);
+
+    // answer streams in three pushes
+    tl.fromTo("#s2-f1", { width: "0%" }, { width: "100%", duration: 0.5, ease: "power2.out" }, 0.9);
+    tl.fromTo("#s2-f2", { width: "0%" }, { width: "100%", duration: 0.5, ease: "power2.out" }, 1.4);
+    tl.fromTo("#s2-f3", { width: "0%" }, { width: "100%", duration: 0.5, ease: "power2.out" }, 1.9);
+
+    // source chips land one by one (beat-locked first chip)
+    tl.fromTo("#s2-chip1", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.0);
+    tl.fromTo("#s2-chip2", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.6);
+    tl.fromTo("#s2-chip3", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 2.2);
+
+    tl.fromTo("#s2-capture", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.6);
+    tl.to(["#s2-kicker-clip", "#s2-note-clip", "#s2-sources-clip", "#s2-capture-clip"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.85);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

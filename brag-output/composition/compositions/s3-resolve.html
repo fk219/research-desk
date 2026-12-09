@@ -1,0 +1,133 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #e7e9e4;
+      font-family: "Inter", sans-serif;
+      color: #15181b;
+      overflow: hidden;
+    }
+    .s3-kicker {
+      position: absolute;
+      top: 72px;
+      left: 120px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(21, 24, 27, 0.55);
+    }
+    .s3-cite {
+      position: absolute;
+      left: 620px;
+      top: 190px;
+      width: 680px;
+      background: #f7f8f5;
+      border: 1px solid #c9ccc3;
+      border-radius: 8px;
+      padding: 30px 44px;
+      text-align: center;
+    }
+    .s3-cite-pill {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 64px;
+      font-weight: 700;
+      color: #7a2e2e;
+    }
+    .s3-cite-sub {
+      font-size: 21px;
+      color: #5d6461;
+      margin-top: 10px;
+    }
+    .s3-arrow {
+      position: absolute;
+      left: 920px;
+      top: 420px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 46px;
+      color: #1f5f5b;
+      opacity: 0;
+    }
+    .s3-source {
+      position: absolute;
+      left: 400px;
+      top: 520px;
+      width: 1120px;
+      background: #f7f8f5;
+      border: 1px solid #afb4aa;
+      border-top: 5px solid #1f5f5b;
+      border-radius: 8px;
+      padding: 40px 54px;
+      opacity: 0;
+    }
+    .s3-source-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 40px;
+      font-weight: 600;
+      color: #15181b;
+      line-height: 1.25;
+    }
+    .s3-source-meta {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-top: 20px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      color: #5d6461;
+    }
+    .s3-source-verify {
+      color: #1f5f5b;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-kicker-clip" class="clip" data-start="0.05" data-duration="4.35" data-track-index="1">
+      <p id="s3-kicker" class="s3-kicker">Verify the citation</p>
+    </div>
+
+    <div id="s3-cite-clip" class="clip" data-start="0.15" data-duration="4.25" data-track-index="2">
+      <div id="s3-cite" class="s3-cite">
+        <span class="s3-cite-pill">[2]</span>
+        <p class="s3-cite-sub">cited in the streamed answer</p>
+      </div>
+    </div>
+
+    <div id="s3-arrow-clip" class="clip" data-start="1.35" data-duration="3.05" data-track-index="3">
+      <span id="s3-arrow" class="s3-arrow" data-layout-ignore>resolves to</span>
+    </div>
+
+    <div id="s3-source-clip" class="clip" data-start="1.8" data-duration="2.6" data-track-index="4">
+      <div id="s3-source" class="s3-source">
+        <p class="s3-source-title">Interbank reference rates — daily fixing table</p>
+        <div class="s3-source-meta">
+          <span>central-bank.brief.example</span>
+          <span class="s3-source-verify">given to the model, in full</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SFX: the one hit -->
+    <audio id="s3-flip" data-start="1.75" data-duration="0.12" data-track-index="8" data-volume="0.7" src="assets/sfx/flip.ogg"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s3-cite", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 0.15);
+    tl.fromTo("#s3-arrow", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 1.35);
+
+    // beat-locked: the citation resolve
+    tl.fromTo(
+      "#s3-source",
+      { opacity: 0, y: 40, rotateX: -10 },
+      { opacity: 1, y: 0, rotateX: 0, duration: 0.55, ease: "power3.out" },
+      1.8
+    );
+    tl.to(["#s3-kicker-clip", "#s3-cite-clip", "#s3-arrow-clip", "#s3-source-clip"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.05);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

@@ -1,0 +1,88 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #e7e9e4;
+      font-family: "Inter", sans-serif;
+      color: #15181b;
+      overflow: hidden;
+    }
+    .s1-kicker {
+      position: absolute;
+      top: 72px;
+      left: 120px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(21, 24, 27, 0.55);
+    }
+    .s1-expire {
+      position: absolute;
+      left: 112px;
+      top: 300px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      font-size: 150px;
+      line-height: 1.1;
+      color: #15181b;
+      text-decoration: line-through;
+      text-decoration-color: rgba(21, 24, 27, 0.45);
+      text-decoration-thickness: 6px;
+      color: #5d6461;
+    }
+    .s1-record {
+      position: absolute;
+      left: 112px;
+      top: 420px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      font-size: 140px;
+      line-height: 1.05;
+      color: #15181b;
+    }
+    .s1-record em {
+      font-style: normal;
+      color: #7a2e2e;
+    }
+    .s1-rule {
+      position: absolute;
+      left: 120px;
+      top: 680px;
+      width: 420px;
+      height: 4px;
+      background: #1f5f5b;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div id="s1-kicker-clip" class="clip" data-start="0.05" data-duration="3.75" data-track-index="2">
+      <p id="s1-kicker" class="s1-kicker">ResearchDesk · Reading notes</p>
+    </div>
+    <div id="s1-expire-clip" class="clip" data-start="0.2" data-duration="3.6" data-track-index="2">
+      <h1 id="s1-expire" class="s1-expire">Most answers evaporate.</h1>
+    </div>
+    <div id="s1-record-clip" class="clip" data-start="1.35" data-duration="2.45" data-track-index="2">
+      <p id="s1-record" class="s1-record">This one leaves <em>a record.</em></p>
+    </div>
+    <div id="s1-rule-clip" class="clip" data-start="2.0" data-duration="1.8" data-track-index="2">
+      <span id="s1-rule" class="s1-rule" data-layout-ignore></span>
+    </div>
+
+    <!-- SFX: strike + land -->
+    <audio id="s1-strike" data-start="1.25" data-duration="0.06" data-track-index="8" data-volume="0.45" src="assets/sfx/tick-soft.ogg"></audio>
+    <audio id="s1-land" data-start="1.4" data-duration="0.12" data-track-index="8" data-volume="0.5" src="assets/sfx/logo-land.ogg"></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s1-expire", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.2);
+    tl.fromTo("#s1-record", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, 1.35);
+    tl.fromTo("#s1-rule", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out" }, 2.0);
+    tl.to(["#s1-expire-clip", "#s1-record-clip", "#s1-kicker-clip", "#s1-rule-clip"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.45);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>
